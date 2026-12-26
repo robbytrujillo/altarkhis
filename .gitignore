@@ -1,0 +1,75 @@
+﻿# ============================================================
+# .gitignore — Raportku
+# ============================================================
+
+# -- Konfigurasi sensitif -------------------------------------
+# config.php berisi kredensial DB & API key — JANGAN pernah di-push
+config.php
+
+# -- Chatbot AI -----------------------------------------------
+# api.php adalah endpoint server yang membaca GROK_API_KEY dari config.php
+# Tetap ignore agar implementasi AI tidak bocor ke repo publik
+/pages/chatbot/api.php
+
+# -- Dependensi PHP (Composer) --------------------------------
+# vendor/ diinstall ulang via `composer install`
+/vendor/
+
+# -- File upload pengguna -------------------------------------
+# Tidak masuk repo; direktori tetap dibuat via .gitkeep
+/uploads/logos/*
+/uploads/photos/*
+/uploads/signatures/*
+# Pertahankan struktur direktori (folder tetap ada di repo)
+!/uploads/logos/.gitkeep
+!/uploads/photos/.gitkeep
+!/uploads/signatures/.gitkeep
+# Pertahankan .htaccess proteksi upload
+!/uploads/.htaccess
+
+# -- Cache & temporary ----------------------------------------
+*.cache
+*.tmp
+*.log
+/tmp/
+
+# -- OS & editor ----------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# -- File backup & archive ------------------------------------
+*.bak
+*.zip
+*.tar.gz
+*.rar
+
+# -- Environment file (jika ada) ------------------------------
+.env
+.env.local
+.env.production
+
+# -- File SQL -------------------------------------------------
+# Semua file SQL tidak di-push ke repo (private deployment)
+# Sediakan instruksi setup DB manual di README
+*.sql
+
+# -- File debug & QA ------------------------------------------
+/qa_pindah_debug.mjs
+/qa_pindah_modal.png
+
+# -- Node (jika ada tooling) ----------------------------------
+node_modules/
+package-lock.json
+
+
+# -- Konfigurasi AI (Cline) & proyek terpisah -----------------
+.clineignore
+.clinerules
+/altarkhis/config/db.php
+/altarkhis/uploads/
