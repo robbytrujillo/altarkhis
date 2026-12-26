@@ -57,27 +57,40 @@ $hm = ['Sun'=>'Minggu','Mon'=>'Senin','Tue'=>'Selasa','Wed'=>'Rabu','Thu'=>'Kami
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Scan - Altarkhis</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="manifest" href="../../manifest.json">
-    <style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f5f3ee; color: #1e293b; }
+        .btn-pill { border-radius: 30px !important; }
+    </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-purple-50/50 to-indigo-50/40 min-h-screen pb-20 text-slate-800 flex justify-center">
-    <div class="w-full max-w-md bg-white/95 backdrop-blur-xl md:rounded-3xl md:shadow-2xl md:border border-white/80 min-h-screen md:min-h-[88vh] flex flex-col relative overflow-hidden">
+<body class="min-h-screen pb-20 flex justify-center">
+    <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 min-h-screen md:min-h-[88vh] flex flex-col relative overflow-hidden">
         <header class="shrink-0 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center z-30">
-            <div><span class="text-[10px] font-bold text-purple-600 uppercase">Altarkhis Gate</span>
-            <h1 class="text-base font-bold text-slate-800">Riwayat Scan 📋</h1></div>
-            <div class="px-3 py-1 bg-indigo-50 text-indigo-900 rounded-full text-xs font-bold"><?= htmlspecialchars($name) ?></div>
+            <div>
+                <span class="text-[10px] font-bold text-emerald-600 uppercase">Altarkhis Gate</span>
+                <h1 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="clipboard-list" class="w-4 h-4 text-slate-700"></i> Riwayat Scan
+                </h1>
+            </div>
+            <div class="px-3.5 py-1.5 bg-emerald-50 text-emerald-800 rounded-[30px] text-xs font-bold border border-emerald-100">
+                <?= htmlspecialchars($name) ?>
+            </div>
         </header>
         <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-16">
-            <div class="p-4 bg-white/95 rounded-3xl border shadow-sm space-y-3">
+            <div class="p-4 bg-white rounded-[28px] border border-slate-200/60 shadow-sm space-y-3">
                 <div class="flex justify-between items-center">
-                    <div><h2 class="text-xs font-bold uppercase text-slate-700">Daftar Scan Berhasil</h2>
-                    <p class="text-[11px] text-slate-500">Total <?= $total_data ?> riwayat tercatat.</p></div>
+                    <div>
+                        <h2 class="text-xs font-bold uppercase text-slate-700">Daftar Scan Berhasil</h2>
+                        <p class="text-[11px] text-slate-500">Total <?= $total_data ?> riwayat tercatat.</p>
+                    </div>
                 </div>
                 <form method="GET" class="flex gap-2">
-                    <input type="text" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Cari nama santri / kelas..." class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <button type="submit" class="px-3 py-2 bg-indigo-900 text-white rounded-xl text-xs font-bold hover:bg-indigo-800">Cari</button>
+                    <input type="text" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Cari nama santri / kelas..." class="flex-1 px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-[20px] focus:outline-none focus:ring-2 focus:ring-slate-900">
+                    <button type="submit" class="px-4 py-2.5 bg-slate-900 text-white rounded-[20px] text-xs font-bold hover:bg-slate-800 transition">Cari</button>
                     <?php if($search !== ''): ?>
-                        <a href="history.php" class="px-3 py-2 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center">Reset</a>
+                        <a href="history.php" class="px-4 py-2.5 bg-slate-100 text-slate-700 rounded-[20px] text-xs font-bold flex items-center hover:bg-slate-200 transition">Reset</a>
                     <?php endif; ?>
                 </form>
             </div>
@@ -130,12 +143,23 @@ $hm = ['Sun'=>'Minggu','Mon'=>'Senin','Tue'=>'Selasa','Wed'=>'Rabu','Thu'=>'Kami
                 <?php endif; ?>
             <?php endif; ?>
         </main>
-        <nav class="shrink-0 bg-white/95 backdrop-blur-md border-t py-3 px-6 flex justify-around items-center z-40 rounded-t-3xl shadow-lg">
-            <a href="../kesiswaan/dashboard.php" class="flex flex-col items-center text-slate-400 text-xs font-medium">🏠 Dashboard</a>
-            <a href="scanner.php" class="flex flex-col items-center text-slate-400 text-xs font-medium">📷 Scanner</a>
-            <a href="history.php" class="flex flex-col items-center text-indigo-900 text-xs font-bold">📋 Riwayat</a>
-            <a href="../auth/login.php" class="flex flex-col items-center text-slate-400 text-xs font-medium">🚪 Keluar</a>
+        <nav class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-200/60 py-3 px-6 flex justify-around items-center z-40 rounded-t-[30px] shadow-lg">
+            <a href="../kesiswaan/dashboard.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+            </a>
+            <a href="scanner.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
+                <i data-lucide="scan" class="w-5 h-5"></i> Scanner
+            </a>
+            <a href="history.php" class="flex flex-col items-center text-slate-900 text-xs font-bold gap-0.5">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i> Riwayat
+            </a>
+            <a href="../auth/login.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
+                <i data-lucide="log-out" class="w-5 h-5"></i> Keluar
+            </a>
         </nav>
     </div>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>

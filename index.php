@@ -1,45 +1,89 @@
 <?php
-/**
- * Altarkhis Entry Point
- * Sistem Informasi Perizinan & Perpulangan Santri IHBS
- */
+$page_title = 'Portal Santri - Altarkhis';
+require_once __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Altarkhis - Sistem Perizinan Santri IHBS</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="manifest" href="manifest.json">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
-</head>
-<body class="bg-gradient-to-br from-indigo-50 via-purple-50/60 to-pink-50/40 min-h-screen flex items-center justify-center p-5 text-slate-800">
-    <div class="max-w-md w-full bg-white/9ortal backdrop-blur-xl p-8 rounded-3xl border border-white shadow-xl space-y-6 text-center">
-        <div class="w-20 h-20 bg-gradient-to-tr from-indigo-900 to-purple-600 text-white rounded-3xl flex items-center text-3xl font-bold justify-center mx-auto shadow-lg">
-            🎫
+<div class="max-w-md mx-auto w-full px-4 py-6 flex-1 flex flex-col gap-6">
+    <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Altarkhis IHBS</span>
+                <h1 class="text-base font-bold text-slate-900">Portal Santri</h1>
+            </div>
         </div>
-        <div>
-            <span class="text-xs font-bold text-purple-600 uppercase tracking-widest bg-purple-50 px-3 py-1 rounded-full">Altarkhis v1.0</span>
-            <h1 class="text-2xl font-bold text-slate-900 mt-2">Sistem Perizinan Santri</h1>
-            <p class="text-xs text-slate-500 mt-1">SMA Islam Hidayatullah Boarding School (IHBS)</p>
-        </div>
+        <a href="#" class="w-10 h-10 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-700">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+        </a>
+    </div>
 
-        <div class="space-y-3 pt-2">
-            <a href="pages/student/dashboard.php" class="block w-full py-3.5 px-4 bg-indigo-900 text-white font-bold rounded-2xl shadow-md hover:bg-indigo-800 transition-all text-sm">
-                Portal Santri (QR Code Saya)
-            </a>
-            <a href="pages/officer/scanner.php" class="block w-full py-3.5 px-4 bg-white text-indigo-900 border border-indigo-200 font-bold rounded-2xl shadow-sm hover:bg-indigo-50 transition-all text-sm">
-                Scanner Petugas Piket / Satpam 📷
-            </a>
+    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-zinc-950 text-white rounded-[32px] p-6 shadow-xl relative overflow-hidden">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <span class="text-xs text-slate-400 font-medium">Status Perizinan</span>
+                <h2 class="text-xl font-bold mt-1">Perpulangan Bulanan</h2>
+            </div>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-[30px] text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Disetujui
+            </span>
         </div>
-
-        <div class="text-xs text-slate-400 pt-2 border-t border-slate-100">
-            Terintegrasi langsung dengan database Raportku &bull; PWA Mobile-First
+        <div class="flex items-center justify-between pt-4 border-t border-slate-700/60 text-sm">
+            <div><span class="text-xs text-slate-400 block">Periode</span><span class="font-semibold text-slate-200">Oktober 2026</span></div>
+            <div class="text-right"><span class="text-xs text-slate-400 block">Tiket QR</span><span class="font-mono font-bold text-emerald-400">#QR_88291</span></div>
         </div>
     </div>
-</body>
-</html>
+
+    <div class="grid grid-cols-4 gap-3 text-center">
+        <a href="#" class="flex flex-col items-center gap-2 group">
+            <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-medium text-slate-700">Ajukan</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-2 group">
+            <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
+                <i data-lucide="qr-code" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-medium text-slate-700">Tiket QR</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-2 group">
+            <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
+                <i data-lucide="history" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-medium text-slate-700">Riwayat</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-2 group">
+            <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
+                <i data-lucide="user" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-medium text-slate-700">Profil</span>
+        </a>
+    </div>
+
+    <div class="bg-white rounded-[28px] p-5 shadow-sm border border-slate-200/60">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-900 text-sm">Riwayat Aktivitas</h3>
+            <span class="text-xs font-semibold text-emerald-600">Terbaru</span>
+        </div>
+        <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 rounded-[20px] bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800">Keluar Gerbang</h4>
+                        <span class="text-[10px] text-slate-500">24 Okt 2026, 08:30 WIB</span>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-600">Sukses</span>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="w-full py-4 px-6 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-[30px] shadow-lg flex items-center justify-center gap-2 transition">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i> Ajukan Perizinan Baru
+    </a>
+</div>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
 /**
- * Header Include - Altarkhis PWA
- * PWA meta tags, Tailwind CSS, & Font
+ * Altarkhis - Header Template
+ * Mengikuti Design System Aropay (Warm Cream, Lucide Icons, Unsplash Images, rounded-[30px])
  */
 ?>
 <!DOCTYPE html>
@@ -9,18 +9,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $page_title ?? 'Altarkhis - Perizinan Santri IHBS'; ?></title>
+    <title><?= $page_title ?? 'Altarkhis - Perizinan Santri' ?></title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- QR Code & Scanner Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="../../manifest.json">
-    <meta name="theme-color" content="#312e81">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f3ee;
+            color: #1e293b;
+        }
+        .btn-pill, .rounded-pill {
+            border-radius: 30px !important;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-purple-50/50 to-indigo-50/40 min-h-screen pb-24 text-slate-800">
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">

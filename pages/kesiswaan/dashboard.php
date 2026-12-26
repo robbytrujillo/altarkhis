@@ -134,22 +134,26 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin Kesiswaan - Altarkhis</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="manifest" href="../../manifest.json">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f5f3ee; color: #1e293b; }
+        .btn-pill { border-radius: 30px !important; }
     </style>
 </head>
-<body class="bg-gradient-to-br from-indigo-50 via-purple-50/60 to-pink-50/40 min-h-screen py-0 md:py-8 flex justify-center text-slate-800">
+<body class="min-h-screen py-0 md:py-8 flex justify-center">
 
-    <div class="w-full max-w-md bg-white/70 backdrop-blur-xl md:rounded-3xl md:shadow-2xl md:border border-white/80 h-screen md:h-[88vh] flex flex-col relative overflow-hidden">
+    <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 h-screen md:h-[88vh] flex flex-col relative overflow-hidden">
 
         <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center">
             <div>
-                <span class="text-[10px] font-bold text-purple-600 uppercase tracking-wider">Altarkhis Admin</span>
-                <h1 class="text-base font-bold text-slate-800">Panel Kesiswaan 🛡️</h1>
+                <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Altarkhis Admin</span>
+                <h1 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-slate-700"></i> Panel Kesiswaan
+                </h1>
             </div>
-            <div class="px-3 py-1 bg-purple-100 text-purple-900 rounded-full text-xs font-bold">
+            <div class="px-3.5 py-1.5 bg-emerald-50 text-emerald-800 rounded-[30px] text-xs font-bold border border-emerald-100">
                 <?php echo htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Admin'); ?>
             </div>
         </header>
@@ -267,10 +271,16 @@ try {
             </div>
         </main>
 
-        <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 py-3 px-6 flex justify-around items-center z-40 rounded-t-3xl shadow-lg">
-            <a href="dashboard.php" class="flex flex-col items-center text-indigo-900 text-xs font-bold">🏠 Dashboard</a>
-            <a href="../officer/scanner.php" class="flex flex-col items-center text-slate-400 text-xs font-medium">📷 Scanner</a>
-            <a href="../auth/login.php" class="flex flex-col items-center text-slate-400 text-xs font-medium">🚪 Keluar</a>
+        <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/60 py-3 px-6 flex justify-around items-center z-40 rounded-t-[30px] shadow-lg">
+            <a href="dashboard.php" class="flex flex-col items-center text-slate-900 text-xs font-bold gap-0.5">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+            </a>
+            <a href="../officer/scanner.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
+                <i data-lucide="scan" class="w-5 h-5"></i> Scanner
+            </a>
+            <a href="../auth/login.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
+                <i data-lucide="log-out" class="w-5 h-5"></i> Keluar
+            </a>
         </nav>
 
     </div>
@@ -382,6 +392,7 @@ try {
         function closeEditModal() {
             document.getElementById('modalEdit').classList.add('hidden');
         }
+        lucide.createIcons();
     </script>
 
 </body>

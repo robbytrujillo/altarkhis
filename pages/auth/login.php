@@ -1,7 +1,7 @@
 ﻿<?php
 /**
  * Login Page - Altarkhis
- * Connects to Raportku users table safely
+ * Connects to Raportku users table safely (Aropay Warm Cream UI Version)
  */
 session_start();
 require_once __DIR__ . '/../../config/db.php';
@@ -51,43 +51,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Altarkhis IHBS</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="manifest" href="../../manifest.json">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f3ee;
+            color: #1e293b;
+        }
+        .btn-pill, button[type="submit"], input {
+            border-radius: 30px !important;
+        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-indigo-50 via-purple-50/60 to-pink-50/40 min-h-screen flex items-center justify-center p-5 text-slate-800">
-    <div class="max-w-md w-full bg-white/90 backdrop-blur-xl p-8 rounded-3xl border border-white/80 shadow-xl space-y-6">
+<body class="min-h-screen flex items-center justify-center p-5">
+    <div class="max-w-md w-full bg-white p-8 rounded-[32px] border border-slate-200/60 shadow-xl space-y-6">
         <div class="text-center">
-            <span class="text-xs font-bold text-purple-600 uppercase tracking-widest bg-purple-50 px-3 py-1 rounded-full">Altarkhis Login</span>
-            <h1 class="text-2xl font-bold text-slate-900 mt-2">Selamat Datang 👋</h1>
+            <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-4 py-1.5 rounded-[30px] inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Altarkhis Login
+            </span>
+            <h1 class="text-2xl font-bold text-slate-900 mt-3">Selamat Datang</h1>
             <p class="text-xs text-slate-500 mt-1">Sistem Perizinan Santri SMA IHBS</p>
         </div>
 
         <?php if ($error): ?>
-            <div class="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-2xl">
-                <?php echo htmlspecialchars($error); ?>
+            <div class="p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-[20px] flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span><?php echo htmlspecialchars($error); ?></span>
             </div>
         <?php endif; ?>
 
         <form action="" method="POST" class="space-y-4">
             <div>
-                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Username / NISN</label>
-                <input type="text" name="username" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1 px-1">Username / NISN</label>
+                <input type="text" name="username" required class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
             </div>
             <div>
-                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Password</label>
-                <input type="password" name="password" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1 px-1">Password</label>
+                <input type="password" name="password" required class="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
             </div>
-            <button type="submit" class="w-full py-3.5 bg-indigo-900 text-white font-bold rounded-2xl shadow-md hover:bg-indigo-800 transition-all text-sm">
-                Masuk Sistem 🚀
+            <button type="submit" class="w-full py-4 bg-slate-900 text-white font-bold shadow-lg hover:bg-slate-800 transition-all text-sm flex items-center justify-center gap-2">
+                <i data-lucide="log-in" class="w-4 h-4"></i> Masuk Sistem
             </button>
         </form>
 
-        <div class="text-center text-xs text-slate-400 pt-2 border-t border-slate-100">
-            Terhubung dengan database master Raportku
+        <div class="text-center text-xs text-slate-400 pt-3 border-t border-slate-100 flex items-center justify-center gap-1.5">
+            <i data-lucide="database" class="w-3.5 h-3.5"></i> Terhubung dengan database master Raportku
         </div>
     </div>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>
+
