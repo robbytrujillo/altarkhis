@@ -2,50 +2,30 @@
 session_start();
 require_once __DIR__ . '/../../config/db.php';
 
-// Jika belum login, redirect ke halaman login
-if (!isset($_SESSION['user_id'])) {
+// Jika belum login atau bukan role siswa, redirect ke halaman login
+if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'siswa') {
     header('Location: ../auth/login.php');
     exit;
 }
 
 $user_id = $_SESSION['user_id'];
-$role = $_SESSION['role'] ?? 'siswa';
 $pdo = AltarkhisDB::getInstance();
 
-$student = null;
+$stmt = $pdo->prepare("
+    SELECT s.*, c.nama_kelas, u.nama_lengkap, u.username as nisn 
+    FROM siswa s 
+    JOIN users u ON s.user_id = u.id 
+    LEFT JOIN kelas c ON s.kelas_id = c.id 
+    WHERE s.user_id = ?
+");
+$stmt->execute([$user_id]);
+$student = $stmt->fetch();
 
-// Jika role siswa, ambil data siswa berdasarkan user_id session
-if ($role === 'siswa') {
-    $stmt = $pdo->prepare("
-        SELECT s.*, c.nama_kelas, u.nama_lengkap, u.username as nisn 
-        FROM siswa s 
-        JOIN users u ON s.user_id = u.id 
-        LEFT JOIN kelas c ON s.kelas_id = c.id 
-        WHERE s.user_id = ?
-    ");
-    $stmt->execute([$user_id]);
-    $student = $stmt->fetch();
-}
-
-// Jika bukan siswa (misal admin, kepsek, guru) atau siswa tidak ditemukan di tabel siswa, ambil data siswa pertama di database sebagai sampel nyata
 if (!$student) {
-    $first_stmt = $pdo->query("
-        SELECT s.*, c.nama_kelas, u.nama_lengkap, u.username as nisn 
-        FROM siswa s 
-        JOIN users u ON s.user_id = u.id 
-        LEFT JOIN kelas c ON s.kelas_id = c.id 
-        LIMIT 1
-    ");
-    $student = $first_stmt->fetch();
-}
-
-// Fallback terakhir jika database siswa kosong sama sekali
-if (!$student) {
-    $student = [
-        'nisn' => $_SESSION['username'] ?? '2026001',
-        'nama_lengkap' => $_SESSION['nama_lengkap'] ?? 'Santri IHBS',
-        'nama_kelas' => 'Belum Diatur'
-    ];
+    // Jika user siswa tapi belum ada data santri terkait
+    session_destroy();
+    header('Location: ../auth/login.php?error=not_found');
+    exit;
 }
 
 $timestamp = time();
