@@ -1,5 +1,7 @@
 <?php
+session_start();
 $page_title = 'Portal Santri - Altarkhis';
+$target = isset($_SESSION['user_id']) ? 'pages/student/dashboard.php' : 'pages/auth/login.php';
 require_once __DIR__ . '/includes/header.php';
 ?>
 <div class="max-w-md mx-auto w-full px-4 py-6 flex-1 flex flex-col gap-6">
@@ -13,7 +15,7 @@ require_once __DIR__ . '/includes/header.php';
                 <h1 class="text-base font-bold text-slate-900">Portal Santri</h1>
             </div>
         </div>
-        <a href="#" class="w-10 h-10 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-700">
+        <a href="<?= $target ?>" class="w-10 h-10 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-700 hover:bg-slate-50 transition" title="Masuk">
             <i data-lucide="bell" class="w-5 h-5"></i>
         </a>
     </div>
@@ -35,25 +37,25 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 
     <div class="grid grid-cols-4 gap-3 text-center">
-        <a href="#" class="flex flex-col items-center gap-2 group">
+        <a href="<?= $target ?>" class="flex flex-col items-center gap-2 group">
             <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
                 <i data-lucide="file-text" class="w-6 h-6"></i>
             </div>
             <span class="text-xs font-medium text-slate-700">Ajukan</span>
         </a>
-        <a href="#" class="flex flex-col items-center gap-2 group">
+        <a href="<?= $target ?>" class="flex flex-col items-center gap-2 group">
             <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
                 <i data-lucide="qr-code" class="w-6 h-6"></i>
             </div>
             <span class="text-xs font-medium text-slate-700">Tiket QR</span>
         </a>
-        <a href="#" class="flex flex-col items-center gap-2 group">
+        <a href="pages/officer/history.php" class="flex flex-col items-center gap-2 group">
             <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
                 <i data-lucide="history" class="w-6 h-6"></i>
             </div>
             <span class="text-xs font-medium text-slate-700">Riwayat</span>
         </a>
-        <a href="#" class="flex flex-col items-center gap-2 group">
+        <a href="pages/auth/login.php" class="flex flex-col items-center gap-2 group">
             <div class="w-14 h-14 rounded-[30px] bg-white shadow-sm border border-slate-200/60 flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition">
                 <i data-lucide="user" class="w-6 h-6"></i>
             </div>
@@ -64,7 +66,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="bg-white rounded-[28px] p-5 shadow-sm border border-slate-200/60">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-bold text-slate-900 text-sm">Riwayat Aktivitas</h3>
-            <span class="text-xs font-semibold text-emerald-600">Terbaru</span>
+            <a href="pages/officer/history.php" class="text-xs font-semibold text-emerald-600 hover:underline">Terbaru</a>
         </div>
         <div class="space-y-3">
             <div class="flex items-center justify-between p-3 rounded-[20px] bg-slate-50 border border-slate-100">
@@ -82,7 +84,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 
-    <a href="#" class="w-full py-4 px-6 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-[30px] shadow-lg flex items-center justify-center gap-2 transition">
+    <a href="<?= $target ?>" class="w-full py-4 px-6 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-[30px] shadow-lg flex items-center justify-center gap-2 transition">
         <i data-lucide="plus-circle" class="w-5 h-5"></i> Ajukan Perizinan Baru
     </a>
 </div>

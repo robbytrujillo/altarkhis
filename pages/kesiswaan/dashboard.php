@@ -158,7 +158,7 @@ try {
             </div>
         </header>
 
-        <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-8">
+        <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-28">
             <?php if (isset($_GET['added'])): ?>
                 <div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold">
                     ✅ Periode perpulangan baru berhasil ditambahkan!
