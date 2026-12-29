@@ -175,12 +175,21 @@ try {
     $periode = $periode_stmt->fetch();
 
     if ($periode) {
+        $is_single_day = ($periode['tanggal_mulai'] === $periode['tanggal_selesai']);
+
         if ($tipe_scan === 'keluar') {
-            // Validasi Waktu Perpulangan
+            // Validasi Waktu Perpulangan (Keluar Asrama)
             if ($current_date < $periode['tanggal_mulai']) {
                 echo json_encode([
                     'status' => false,
-                    'message' => '⚠️ Ditolak: Sekarang belum waktu perpulangan. Jadwal perpulangan baru dimulai pada tanggal ' . $periode['tanggal_mulai'] . '.'
+                    'message' => '⚠️ Ditolak: Sekarang belum waktu perpulangan. Jadwal perpulangan dimulai tanggal ' . $periode['tanggal_mulai'] . '.'
+                ]);
+                exit;
+            }
+            if (!$is_single_day && $current_date >= $periode['tanggal_selesai']) {
+                echo json_encode([
+                    'status' => false,
+                    'message' => '⚠️ Ditolak: Hari ini (' . $current_date . ') adalah jadwal kedatangan kembali ke sekolah (Tanggal Selesai: ' . $periode['tanggal_selesai'] . '), bukan waktu perpulangan (keluar). Silakan gunakan mode Kembali (Check-in).'
                 ]);
                 exit;
             }
@@ -192,7 +201,7 @@ try {
                 exit;
             }
         } elseif ($tipe_scan === 'kembali') {
-            // Validasi Waktu Kedatangan
+            // Validasi Waktu Kedatangan (Kembali ke Asrama)
             // 1. Pastikan santri sudah melakukan scan keluar (perpulangan) terlebih dahulu
             $stmt_chk_keluar = $pdo->prepare("
                 SELECT id FROM altarkhis_log_gerbang 
@@ -208,11 +217,11 @@ try {
                 exit;
             }
 
-            // 2. Validasi tanggal kedatangan tidak sebelum tanggal mulai perpulangan
+            // 2. Validasi tanggal kedatangan tidak sebelum tanggal mulai
             if ($current_date < $periode['tanggal_mulai']) {
                 echo json_encode([
                     'status' => false,
-                    'message' => '⚠️ Ditolak: Sekarang belum waktu kedatangan kembali. Perpulangan baru dimulai pada tanggal ' . $periode['tanggal_mulai'] . '.'
+                    'message' => '⚠️ Ditolak: Sekarang belum waktu kedatangan kembali. Jadwal mulai tanggal ' . $periode['tanggal_mulai'] . '.'
                 ]);
                 exit;
             }

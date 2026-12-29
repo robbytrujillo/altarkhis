@@ -24,9 +24,9 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
         .btn-pill { border-radius: 30px !important; }
     </style>
 </head>
-<body class="min-h-screen pb-16 flex justify-center">
+<body class="min-h-screen pb-20 flex justify-center">
 
-    <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 h-screen md:h-[88vh] flex flex-col relative overflow-hidden">
+    <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 min-h-screen md:min-h-[88vh] flex flex-col relative overflow-hidden">
         <header class="shrink-0 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center z-30">
             <div>
                 <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Altarkhis Gate & Piket</span>
@@ -39,7 +39,7 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
             </div>
         </header>
 
-        <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-8">
+        <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-20">
             <div class="p-4 bg-white/90 backdrop-blur-lg rounded-3xl border border-white/80 shadow-sm space-y-2.5">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Pilih Jenis Scan:</label>
                 <div class="grid grid-cols-2 gap-3">

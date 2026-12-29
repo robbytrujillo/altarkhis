@@ -142,11 +142,11 @@ try {
         .btn-pill { border-radius: 30px !important; }
     </style>
 </head>
-<body class="min-h-screen py-0 md:py-8 flex justify-center">
+<body class="min-h-screen pb-20 flex justify-center">
 
-    <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 h-screen md:h-[88vh] flex flex-col relative overflow-hidden">
+    <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 min-h-screen md:min-h-[88vh] flex flex-col relative overflow-hidden">
 
-        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center">
+        <header class="shrink-0 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center z-30">
             <div>
                 <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Altarkhis Admin</span>
                 <h1 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
@@ -158,7 +158,7 @@ try {
             </div>
         </header>
 
-        <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-28">
+        <main class="p-5 space-y-4 flex-1 overflow-y-auto pb-20">
             <?php if (isset($_GET['added'])): ?>
                 <div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold">
                     ✅ Periode perpulangan baru berhasil ditambahkan!
@@ -271,12 +271,15 @@ try {
             </div>
         </main>
 
-        <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/60 py-3 px-6 flex justify-around items-center z-40 rounded-t-[30px] shadow-lg">
+        <nav class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-200/60 py-3 px-6 flex justify-around items-center z-40 rounded-t-[30px] shadow-lg">
             <a href="dashboard.php" class="flex flex-col items-center text-slate-900 text-xs font-bold gap-0.5">
                 <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
             </a>
             <a href="../officer/scanner.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
                 <i data-lucide="scan" class="w-5 h-5"></i> Scanner
+            </a>
+            <a href="../officer/history.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i> Riwayat
             </a>
             <a href="../auth/login.php" class="flex flex-col items-center text-slate-400 hover:text-slate-900 text-xs font-medium gap-0.5">
                 <i data-lucide="log-out" class="w-5 h-5"></i> Keluar
