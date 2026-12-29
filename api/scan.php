@@ -169,9 +169,55 @@ try {
     }
 
     $current_time = date('Y-m-d H:i:s');
+    $current_date = date('Y-m-d');
     $periode_stmt = $pdo->prepare("SELECT * FROM altarkhis_periode WHERE id = ?");
     $periode_stmt->execute([$perizinan['periode_id']]);
     $periode = $periode_stmt->fetch();
+
+    if ($periode) {
+        if ($tipe_scan === 'keluar') {
+            // Validasi Waktu Perpulangan
+            if ($current_date < $periode['tanggal_mulai']) {
+                echo json_encode([
+                    'status' => false,
+                    'message' => '⚠️ Ditolak: Sekarang belum waktu perpulangan. Jadwal perpulangan baru dimulai pada tanggal ' . $periode['tanggal_mulai'] . '.'
+                ]);
+                exit;
+            }
+            if ($current_date > $periode['tanggal_selesai']) {
+                echo json_encode([
+                    'status' => false,
+                    'message' => '⚠️ Ditolak: Periode perpulangan sudah berakhir pada tanggal ' . $periode['tanggal_selesai'] . '.'
+                ]);
+                exit;
+            }
+        } elseif ($tipe_scan === 'kembali') {
+            // Validasi Waktu Kedatangan
+            // 1. Pastikan santri sudah melakukan scan keluar (perpulangan) terlebih dahulu
+            $stmt_chk_keluar = $pdo->prepare("
+                SELECT id FROM altarkhis_log_gerbang 
+                WHERE perizinan_id = ? AND tipe_scan = 'keluar' 
+                LIMIT 1
+            ");
+            $stmt_chk_keluar->execute([$perizinan_id]);
+            if (!$stmt_chk_keluar->fetch()) {
+                echo json_encode([
+                    'status' => false,
+                    'message' => '⚠️ Ditolak: Santri belum tercatat keluar asrama (perpulangan). Scan kedatangan hanya dapat dilakukan setelah santri melakukan perpulangan.'
+                ]);
+                exit;
+            }
+
+            // 2. Validasi tanggal kedatangan tidak sebelum tanggal mulai perpulangan
+            if ($current_date < $periode['tanggal_mulai']) {
+                echo json_encode([
+                    'status' => false,
+                    'message' => '⚠️ Ditolak: Sekarang belum waktu kedatangan kembali. Perpulangan baru dimulai pada tanggal ' . $periode['tanggal_mulai'] . '.'
+                ]);
+                exit;
+            }
+        }
+    }
 
     $status_kedisiplinan = 'tepat_waktu';
     $catatan_scan = 'Scan berhasil dicatat oleh petugas piket.';
@@ -180,7 +226,7 @@ try {
         $batas_kembali = $periode['tanggal_selesai'] . ' ' . ($periode['batas_kembali_jam'] ?? '18:00:00');
         if (strtotime($current_time) > strtotime($batas_kembali)) {
             $status_kedisiplinan = 'terlambat';
-            $catatan_scan = 'Santri kembali melewati batas waktu (' . $batas_kembali . ').';
+            $catatan_scan = 'Santri melakukan kedatangan melewati batas waktu (' . $batas_kembali . ').';
         }
     }
 

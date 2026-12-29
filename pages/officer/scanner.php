@@ -48,6 +48,11 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
                 </div>
             </div>
 
+            <!-- Scan Mode Info Banner -->
+            <div id="scan-mode-banner" class="p-3 bg-indigo-50 border border-indigo-200 rounded-2xl text-[11px] text-indigo-900 font-medium flex items-center gap-2">
+                <span>🚀</span> <span id="scan-mode-text">Mode Aktif: <b>Waktu Perpulangan (Check-out Keluar Asrama)</b></span>
+            </div>
+
             <!-- Status Geofencing Radius Sekolah -->
             <div id="gps-status" class="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-[11px] text-emerald-900 flex items-center justify-between">
                 <span>📍 Radius Geofencing Lingkungan Sekolah</span>
@@ -97,6 +102,16 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
             currentTipeScan = tipe;
             document.getElementById('btnKeluar').className = tipe === 'keluar' ? "py-3 px-4 rounded-2xl text-xs font-bold bg-indigo-900 text-white shadow-md" : "py-3 px-4 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700";
             document.getElementById('btnKembali').className = tipe === 'kembali' ? "py-3 px-4 rounded-2xl text-xs font-bold bg-indigo-900 text-white shadow-md" : "py-3 px-4 rounded-2xl text-xs font-bold bg-slate-100 text-slate-700";
+            
+            const banner = document.getElementById('scan-mode-banner');
+            const textEl = document.getElementById('scan-mode-text');
+            if (tipe === 'keluar') {
+                banner.className = "p-3 bg-indigo-50 border border-indigo-200 rounded-2xl text-[11px] text-indigo-900 font-medium flex items-center gap-2";
+                textEl.innerHTML = 'Mode Aktif: <b>Waktu Perpulangan (Check-out Keluar Asrama)</b>';
+            } else {
+                banner.className = "p-3 bg-amber-50 border border-amber-200 rounded-2xl text-[11px] text-amber-900 font-medium flex items-center gap-2";
+                textEl.innerHTML = 'Mode Aktif: <b>Waktu Kedatangan / Check-in (Kembali ke Asrama)</b>';
+            }
         }
 
         if (navigator.geolocation) {
