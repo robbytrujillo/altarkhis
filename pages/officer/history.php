@@ -8,6 +8,7 @@ if (!in_array($_SESSION['role'] ?? '', ['security','piket','guru','wali_kelas','
 $pdo = AltarkhisDB::getInstance();
 
 $search = trim($_GET['q'] ?? '');
+$action = $_GET['action'] ?? '';
 $page = max(1, (int)($_GET['page'] ?? 1));
 $per_page = 10;
 $offset = ($page - 1) * $per_page;
@@ -18,6 +19,109 @@ if ($search !== '') {
     $where = "WHERE u.nama_lengkap LIKE ? OR c.nama_kelas LIKE ?";
     $params[] = "%$search%";
     $params[] = "%$search%";
+}
+
+// ── PRINT / EXPORT PDF ACTION ──
+if ($action === 'print') {
+    try {
+        $stmt_print = $pdo->prepare("
+            SELECT l.*, u.nama_lengkap, c.nama_kelas, per.nama_kegiatan 
+            FROM altarkhis_log_gerbang l
+            JOIN altarkhis_perizinan p ON l.perizinan_id = p.id
+            JOIN users u ON p.siswa_user_id = u.id
+            LEFT JOIN siswa s ON s.user_id = u.id
+            LEFT JOIN kelas c ON s.kelas_id = c.id
+            LEFT JOIN altarkhis_periode per ON p.periode_id = per.id
+            $where
+            ORDER BY l.waktu_scan DESC
+        ");
+        $stmt_print->execute($params);
+        $print_logs = $stmt_print->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) { $print_logs = []; }
+
+    $hm = ['Sun'=>'Minggu','Mon'=>'Senin','Tue'=>'Selasa','Wed'=>'Rabu','Thu'=>'Kamis','Fri'=>'Jumat','Sat'=>'Sabtu'];
+    ?>
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <title>Cetak Laporan Riwayat Scan - Altarkhis</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            body { font-family: 'Poppins', sans-serif; background: #fff; color: #1e293b; }
+            @media print {
+                .no-print { display: none !important; }
+                body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            }
+        </style>
+    </head>
+    <body class="p-8 max-w-4xl mx-auto space-y-6">
+        <div class="no-print flex justify-between items-center bg-slate-100 p-4 rounded-2xl mb-6">
+            <button onclick="window.print()" class="px-4 py-2 bg-indigo-900 text-white rounded-xl text-xs font-bold hover:bg-indigo-800">🖨️ Cetak / Simpan PDF</button>
+            <button onclick="window.close()" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-300">Tutup</button>
+        </div>
+
+        <div class="text-center border-b pb-4 space-y-1">
+            <h1 class="text-base font-bold text-slate-900 uppercase">PONDOK PESANTREN MODERN ALTARKHIS</h1>
+            <p class="text-xs text-slate-600 font-medium">Laporan Resmi Riwayat Scan Gerbang & Piket Asrama</p>
+            <?php if ($search !== ''): ?>
+                <p class="text-[11px] text-indigo-700 font-semibold mt-1">Filter Pencarian: "<?= htmlspecialchars($search) ?>"</p>
+            <?php endif; ?>
+        </div>
+
+        <div class="flex justify-between text-xs text-slate-500 font-medium">
+            <span>Dicetak oleh: <?= htmlspecialchars($name) ?></span>
+            <span>Tanggal: <?= date('d-m-Y H:i:s') ?></span>
+            <span>Total Data: <?= count($print_logs) ?></span>
+        </div>
+
+        <table class="w-full text-xs border-collapse border border-slate-300">
+            <thead>
+                <tr class="bg-slate-100 text-slate-700 text-left">
+                    <th class="border border-slate-300 p-2 text-center w-10">No</th>
+                    <th class="border border-slate-300 p-2">Nama Santri</th>
+                    <th class="border border-slate-300 p-2">Kelas</th>
+                    <th class="border border-slate-300 p-2 text-center">Tipe Scan</th>
+                    <th class="border border-slate-300 p-2">Keterangan / Kegiatan</th>
+                    <th class="border border-slate-300 p-2">Waktu Scan</th>
+                    <th class="border border-slate-300 p-2 text-center">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (empty($print_logs)): ?>
+                    <tr><td colspan="7" class="border border-slate-300 p-4 text-center text-slate-500">Tidak ada data riwayat scan.</td></tr>
+                <?php else: ?>
+                    <?php foreach ($print_logs as $i => $l): 
+                        $dt = strtotime($l['waktu_scan']);
+                        $tj = ($hm[date('D', $dt)] ?? date('D', $dt)) . ', ' . date('d-m-Y H:i:s', $dt);
+                        $t = strtolower($l['tipe_scan']);
+                        $ket = ($t === 'kembali') ? 'Kedatangan' : (strpos(strtolower($l['nama_kegiatan'] ?? ''), 'penjengukan') !== false ? 'Penjengukan' : 'Perpulangan');
+                    ?>
+                        <tr>
+                            <td class="border border-slate-300 p-2 text-center"><?= $i + 1 ?></td>
+                            <td class="border border-slate-300 p-2 font-semibold"><?= htmlspecialchars($l['nama_lengkap']) ?></td>
+                            <td class="border border-slate-300 p-2"><?= htmlspecialchars($l['nama_kelas'] ?? '-') ?></td>
+                            <td class="border border-slate-300 p-2 text-center font-bold uppercase text-[10px] <?= $t === 'kembali' ? 'text-emerald-700' : 'text-indigo-700' ?>"><?= $t ?></td>
+                            <td class="border border-slate-300 p-2"><?= htmlspecialchars($ket) ?> (<?= htmlspecialchars($l['nama_kegiatan'] ?? '-') ?>)</td>
+                            <td class="border border-slate-300 p-2"><?= $tj ?></td>
+                            <td class="border border-slate-300 p-2 text-center font-bold text-emerald-700">Berhasil</td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+
+        <div class="pt-8 flex justify-end text-xs">
+            <div class="text-center space-y-12">
+                <p>Petugas Piket / Bagian Kesiswaan</p>
+                <p class="font-bold underline"><?= htmlspecialchars($name) ?></p>
+            </div>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
 }
 
 try {
@@ -85,6 +189,9 @@ $hm = ['Sun'=>'Minggu','Mon'=>'Senin','Tue'=>'Selasa','Wed'=>'Rabu','Thu'=>'Kami
                         <h2 class="text-xs font-bold uppercase text-slate-700">Daftar Scan Berhasil</h2>
                         <p class="text-[11px] text-slate-500">Total <?= $total_data ?> riwayat tercatat.</p>
                     </div>
+                    <a href="history.php?action=print&q=<?= urlencode($search) ?>" target="_blank" class="px-3.5 py-1.5 bg-indigo-900 text-white rounded-[30px] text-xs font-bold flex items-center gap-1.5 hover:bg-indigo-800 transition shadow">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak PDF
+                    </a>
                 </div>
                 <form method="GET" class="flex gap-2">
                     <input type="text" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Cari nama santri / kelas..." class="flex-1 px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-[20px] focus:outline-none focus:ring-2 focus:ring-slate-900">

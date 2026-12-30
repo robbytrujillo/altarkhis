@@ -44,6 +44,7 @@ $qr_string = json_encode([
     <title>Portal Santri - Altarkhis</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="icon" type="image/png" href="https://abuhalim.wordpress.com/wp-content/uploads/2014/05/logo-sma-ihbs.png">
     <link rel="manifest" href="../../manifest.json">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
@@ -57,8 +58,8 @@ $qr_string = json_encode([
     <div class="w-full max-w-md bg-white md:rounded-[32px] md:shadow-2xl md:border border-slate-200/60 h-screen md:h-[88vh] flex flex-col relative overflow-hidden">
         <header class="shrink-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm bg-white flex items-center justify-center">
+                    <img src="https://abuhalim.wordpress.com/wp-content/uploads/2014/05/logo-sma-ihbs.png" alt="Logo IHBS" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Altarkhis IHBS</span>

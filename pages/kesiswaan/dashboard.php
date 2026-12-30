@@ -215,7 +215,7 @@ try {
                         <input type="number" name="school_radius" value="<?php echo htmlspecialchars($settings['school_radius'] ?? '250'); ?>" class="w-full p-2 border border-slate-200 rounded-xl text-xs bg-slate-50">
                     </div>
 
-                    <button type="submit" class="w-full py-2.5 bg-indigo-900 text-white font-bold rounded-xl shadow hover:bg-indigo-800 transition-all text-xs">
+                    <button type="submit" class="w-full py-2.5 bg-indigo-900 text-white font-bold rounded-[30px] shadow hover:bg-indigo-800 transition-all text-xs">
                         Simpan Pengaturan Radius
                     </button>
                 </form>

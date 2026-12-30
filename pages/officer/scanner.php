@@ -4,8 +4,22 @@
  * Fitur: Anti-Double Scan (1x Kuota Out), Kedisiplinan In, & GPS Radius Geofencing
  */
 session_start();
+require_once __DIR__ . '/../../config/db.php';
+$pdo = AltarkhisDB::getInstance();
+
 $officer_id = $_SESSION['user_id'] ?? 1;
 $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
+
+$settings = [];
+try {
+    $s_rows = $pdo->query("SELECT * FROM altarkhis_settings")->fetchAll();
+    foreach ($s_rows as $r) {
+        $settings[$r['setting_key']] = $r['setting_value'];
+    }
+} catch (Exception $e) {
+    $settings = ['geofence_enabled' => '0'];
+}
+$geofence_enabled = ($settings['geofence_enabled'] ?? '0') === '1';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -54,10 +68,17 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
             </div>
 
             <!-- Status Geofencing Radius Sekolah -->
+            <?php if ($geofence_enabled): ?>
             <div id="gps-status" class="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-[11px] text-emerald-900 flex items-center justify-between">
                 <span>📍 Radius Geofencing Lingkungan Sekolah</span>
                 <span id="gps-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
             </div>
+            <?php else: ?>
+            <div id="gps-status" class="p-3 bg-slate-50 border border-slate-200 rounded-2xl text-[11px] text-slate-700 flex items-center justify-between">
+                <span>📍 Validasi Radius GPS: <b>Nonaktif</b> (Bebas Radius)</span>
+                <span id="gps-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            </div>
+            <?php endif; ?>
 
             <div class="p-5 bg-white/90 backdrop-blur-lg rounded-3xl border border-white/80 shadow-md text-center space-y-3">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Arahkan Kamera ke QR Code Santri</h2>
@@ -96,6 +117,7 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
     <script>
         let currentTipeScan = 'keluar';
         const officerId = <?= $officer_id ?>;
+        const geofenceEnabled = <?= $geofence_enabled ? 'true' : 'false' ?>;
         let currentLat = null, currentLng = null;
 
         function setTipeScan(tipe) {
@@ -119,10 +141,18 @@ $officer_nama = $_SESSION['nama_lengkap'] ?? 'Petugas Piket';
                 (pos) => { 
                     currentLat = pos.coords.latitude; 
                     currentLng = pos.coords.longitude; 
-                    const gpsEl = document.getElementById('gps-status');
-                    gpsEl.innerHTML = `<span>📍 Radius GPS Aktif: Terhubung (${currentLat.toFixed(4)}, ${currentLng.toFixed(4)})</span><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>`;
+                    if (geofenceEnabled) {
+                        const gpsEl = document.getElementById('gps-status');
+                        gpsEl.innerHTML = `<span>📍 Radius GPS Aktif: Terhubung (${currentLat.toFixed(4)}, ${currentLng.toFixed(4)})</span><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>`;
+                    }
                 },
-                (err) => { console.warn("GPS Notice: " + err.message); }
+                (err) => { 
+                    console.warn("GPS Notice: " + err.message); 
+                    if (geofenceEnabled) {
+                        const gpsEl = document.getElementById('gps-status');
+                        gpsEl.innerHTML = `<span>⚠️ GPS Gagal/Ditolak: ${err.message}</span><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>`;
+                    }
+                }
             );
         }
 
