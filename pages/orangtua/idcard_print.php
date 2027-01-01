@@ -102,7 +102,7 @@ function get_initials($name) {
             .id-card { box-shadow: none !important; margin: 0 auto 20px auto !important; page-break-inside: avoid; }
         }
         .id-card {
-            width: 380px; background: #ffffff; border-radius: 20px; border: 1.5px solid #cbd5e1;
+            width: 100%; max-width: 380px; box-sizing: border-box; background: #ffffff; border-radius: 20px; border: 1.5px solid #cbd5e1;
             overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08); margin: 15px auto; position: relative;
         }
     </style>
